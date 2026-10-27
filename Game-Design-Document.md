@@ -17,4 +17,5 @@
 ### Main Menu
 ### Settings
 
-## Story
+## Characters and Story
+### Story
