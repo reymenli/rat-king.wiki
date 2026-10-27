@@ -1,5 +1,5 @@
 # Rat (---)
-**A 3D physics puzzle game by The Muckslinger Gang**
+**A 3D puzzle-adventure game with squad-command mechanics by The Muckslinger Gang**
 
 ## Team Members
 - Raven Jaime
