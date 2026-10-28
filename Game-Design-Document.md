@@ -81,7 +81,7 @@ After the final zone, the player returns to the hideout with the cheese.
 
 **Interactables**
 
-[image of all interactables (plate, button, lever, door, breakable wall, cage, key, terminal) here]
+[image of all interactables (plate, button, lever, door, breakable wall, cage, key) here]
 
 | Object | Used with | Behavior |
 |---|---|---|
@@ -92,7 +92,6 @@ After the final zone, the player returns to the hideout with the cheese.
 | **Breakable Wall** | Giant Fist | Visibly cracked wall |
 | **Cage** | Key | Holds a group of recruitable rats. Needs a key to open |
 | **Key** | None | One type of key. Used up when opening a cage. A key counter is shown in the HUD |
-| **Terminal** | None | Readable notes |
 | **Cheese** | None | Goal item |
 
 **Wiring:** Every trigger is connected to its door by visible color-matched lights and a short cable. The door flashes when its trigger activates. While a button's timer runs, the wiring light drains.
@@ -136,6 +135,12 @@ The scientist is not a fighter. There is no combat in the game.
 - A **key counter**.
 - A center **crosshair**.
 - Command wheel (opened with a held key, pauses the game).
+- **Dialogue box** (see below).
+
+#### Dialogue Box
+[image of dialogue box mockup here]
+
+All story lines appear in a Persona 3-inspired dialogue box. It shows a headshot of the speaker (the Rat King or the Scientist), the speaker's name, and the line of text. The Rat King's lines are his internal narration. The Scientist's lines are heard through the lab (announcer).
 ### Main Menu
 [image of main menu mockup here]
 
@@ -153,12 +158,12 @@ Shown when the player touches the cheese on the hideout table. The player can th
 ### Story
 [image of Rat King character sheet here]
 
-**The Rat King** (the player) is a mutant rat with a developed brain who narrates their own thoughts. Self-narration gives the tutorial instructions and comments on the surroundings.
+**The Rat King** (the player) is a mutant rat with a developed brain who narrates their own thoughts. This internal narration gives the tutorial instructions and comments on the surroundings. It is shown in the dialogue box with the Rat King's headshot and name.
 
 [image of Scientist concept art here]
 
-**The Scientist** runs the experiment. They act as the lab announcer, speaking about the experiment on the rat. They are only glimpsed before the end, for example through a window or on a monitor, and guard the cheese in the finale.
+**The Scientist** runs the experiment. They act as the lab announcer, speaking about the experiment on the rat. Their lines are shown in the dialogue box with the Scientist's headshot and name. They are only glimpsed before the end, for example through a window or on a monitor, and guard the cheese in the finale.
 
 **The truth** (revealed in the finale): the Rat King already ate the cheese. The cheese is what turned them into a mutant rat, which is why the scientist is guarding it. Earlier narration only hints at this.
 
-Story is delivered through self-narration, the scientist announcer lines, a few readable terminals in each zone, and a cutscene for the finale.
+Story is delivered only through the Rat King's internal narration, the Scientist's lines, and a cutscene for the finale. There are no computer terminals or readable notes.
