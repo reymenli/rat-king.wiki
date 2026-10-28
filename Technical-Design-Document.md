@@ -1,31 +1,85 @@
 # Game Engine
-* **Godot** - We are using Godot because it provides the tools and features we need to develop our game effectively. Its simple interface and powerful game development tools allow our team to work efficiently and bring our project to life.
+* **Godot 4 (3D)** - We are using Godot because it provides the tools and features we need to develop our game effectively. Its simple interface and powerful game development tools allow our team to work efficiently and bring our project to life. The game is 3D.
 # Other Software / Tools
-* **Git / GitHub** - Host and manage game files and assets to centralize workflow to one unified source
+* **Git / GitHub** - Host and manage game files and assets to centralize workflow to one unified source. The Godot project lives at the root of the game repository
 * **FL Studio** - Sound editing software to create music and sound effects
-* **Aseprite** - Create and animate sprites
+* **Aseprite** - Create textures, UI and HUD art (including the rat sticker)
 * **Blender** - Make Models
 # Executable Platforms
-The game will be released as a Windows Executable
+The game will be released as a Windows Executable. Linux builds are used for testing only.
 # Scenes State Diagram
 
+```mermaid
+stateDiagram-v2
+    [*] --> MainMenu
+    MainMenu --> Tutorial: Start
+    MainMenu --> Settings: Settings
+    MainMenu --> [*]: Exit
+    Settings --> MainMenu: Back
+    Tutorial --> Hideout: Enter sewage pipe
+    Hideout --> LeftZone: Left pipe
+    Hideout --> RightZone: Right pipe
+    LeftZone --> Hideout: Zone complete
+    RightZone --> Hideout: Zone complete
+    Hideout --> FinalZone: Final pipe (Left and Right complete)
+    FinalZone --> Hideout: Cheese taken (after finale cutscene)
+    Hideout --> WinScreen: Touch cheese on table
+    WinScreen --> Hideout: Continue playing
+```
 
 # Scene List
+All gameplay areas are one big level. The scenes below are the areas of that map and can be loaded as separate Godot scenes inside the Level_Manager.
+
 ## Main Menu - Scene 00
 | **Main Menu - Scene 00** | **Descriptions** |
 |---|---|
-| **Objective** | - |
-| **Outgoing Transitions** | - TO Level 01 WHEN Player presses "Start" button <br>- TO Settings WHEN Player presses "Settings" button <br>- TO Exit WHEN Player presses "Exit" button|
+| **Objective** | - Start the game, open settings, or exit |
+| **Outgoing Transitions** | - TO Tutorial WHEN Player presses "Start" button <br>- TO Settings WHEN Player presses "Settings" button <br>- TO Exit WHEN Player presses "Exit" button|
 | **Comments** | This is the first scene the player should see when entering the game |
 
-## Level 01 Tutorial - Scene 01
-| **Level 01 Tutorial - Scene 01** | **Descriptions** |
+## Tutorial - Scene 01
+| **Tutorial - Scene 01** | **Descriptions** |
 |---|---|
-| **Objective** | - Tutorial level to teach controls and game mechanics <br> - **Player** will need to |
-| **Outgoing Transitions** | - TO Level 02 WHEN |
-| **Comments** | This scene will be similar to a Tutorial Level. It will teach the player the basic  mechanics and introduce the  |
+| **Objective** | - Teach movement, the crosshair, the command wheel, and the first commands (Follow, Stay, Bridge, Stack) <br> - Player finds and recruits the first rats and reaches the sewage pipe |
+| **Outgoing Transitions** | - TO Hideout WHEN Player enters the sewage pipe |
+| **Comments** | - Self-narration gives the instructions <br> - In the lab. Built by Person A |
 
-## Settings - Scene 0
+## Rat Hideout - Scene 02
+| **Rat Hideout - Scene 02** | **Descriptions** |
+|---|---|
+| **Objective** | - Hub that connects all zones <br> - Shows progress (rat counter x/100, zone completion) <br> - Holds the cheese trophy table |
+| **Outgoing Transitions** | - TO Left Zone WHEN Player enters the left pipe <br> - TO Right Zone WHEN Player enters the right pipe <br> - TO Final Zone WHEN Player enters the final pipe (sealed until Left and Right are complete) <br> - TO Win Screen WHEN Player touches the cheese on the table |
+| **Comments** | - No puzzles <br> - Recruited rats loiter here <br> - Built by Person A |
+
+## Left Zone - Scene 03
+| **Left Zone - Scene 03** | **Descriptions** |
+|---|---|
+| **Objective** | - Solve the lab puzzles, recruit rats, open cages <br> - Complete the zone's last puzzle to open its gate |
+| **Outgoing Transitions** | - TO Rat Hideout WHEN Player completes the zone and takes a pipe back |
+| **Comments** | - Can be done before or after the Right Zone <br> - Built by Person B |
+
+## Right Zone - Scene 04
+| **Right Zone - Scene 04** | **Descriptions** |
+|---|---|
+| **Objective** | - Solve the lab puzzles, recruit rats, open cages <br> - Complete the zone's last puzzle to open its gate |
+| **Outgoing Transitions** | - TO Rat Hideout WHEN Player completes the zone and takes a pipe back |
+| **Comments** | - Can be done before or after the Left Zone <br> - Built by Person C |
+
+## Final Zone - Scene 05
+| **Final Zone - Scene 05** | **Descriptions** |
+|---|---|
+| **Objective** | - Final lab puzzles <br> - Reach the scientist, activate Ratazord, collect the cheese |
+| **Outgoing Transitions** | - TO Rat Hideout WHEN Player touches the cheese (after the finale cutscene) |
+| **Comments** | - Unlocked after the Left and Right Zones <br> - Ratazord requires 99 recruited rats <br> - Built by the whole team |
+
+## Win Screen - Scene 06
+| **Win Screen - Scene 06** | **Descriptions** |
+|---|---|
+| **Objective** | - Shows the player has completed the game |
+| **Outgoing Transitions** | - TO Rat Hideout WHEN Player chooses to continue playing |
+| **Comments** | - The cheese stays on the hideout table as a trophy |
+
+## Settings - Scene 07
 | **Settings - Scene 07** | **Descriptions** |
 |---|---|
 | **Objective** | - Allows the Player to change settings like volume <br> - Allows the Player to see the game controls |
@@ -35,7 +89,20 @@ The game will be released as a Windows Executable
 
 # Level Designs
 
-## Level 01 Tutorial
+## Tutorial
+TBD. Needs one example of each of: a pressure plate (Stay), a high button (Stack), a spike gap (Bridge), a lever, a door, a cage with a key, and the command wheel.
+
+## Left Zone
+TBD.
+
+## Right Zone
+TBD.
+
+## Final Zone
+TBD. Ends with the scientist encounter and the Ratazord finale.
+
+## Rat Distribution
+There are 100 rats on the map. How many are free versus caged, and how many are in each area, is still **TBD** (suggested: about 30 free and 70 in about 10 cages, one key per cage). Constraint: 99 rats must be recruitable before the scientist, so rats must not be placed in areas the player cannot return to.
 
 
 # Game Objects / Component Diagrams
@@ -47,66 +114,145 @@ The game will be released as a Windows Executable
 | **Player** | **Game Object** |
 |---|---|
 | **Group** | - Player  |
-| **Required Nodes/Components** | - CharacterBody2D (Root Node) <br> - AnimatedSprite2D <br> - CollisionShape2D (To Collide with physics) <br> - Area2D (To Detect packages) <br> - AudioStreamPlayer2D|
-| **Associated Game Objects** | - Package <br> - Level_Manager <br> - Hazard|
-| **Comments** | - This player will be used in all Level Scenes  |
+| **Required Nodes/Components** | - CharacterBody3D (Root Node) <br> - MeshInstance3D (Rat King model) <br> - AnimationPlayer <br> - CollisionShape3D <br> - Camera rig (SpringArm3D + Camera3D, third/first person) <br> - RayCast3D (crosshair aim) <br> - AudioStreamPlayer3D|
+| **Associated Game Objects** | - Rat <br> - Level_Manager <br> - Hazard <br> - Button <br> - Lever <br> - Key|
+| **Comments** | - Walks upright, jumps, mouse look <br> - Toggles first-person <br> - Interacts with Buttons and Levers (Player only) <br> - Used in all Level Scenes |
 
-## Package (Prefab)
-| **Package** | **Game Object** |
+## Rat (Prefab)
+| **Rat** | **Game Object** |
 |---|---|
-| **Group** | - packages  |
-| **Required Nodes/Components** | - RigidBody2D (Root Node) <br> - AnimatedSprite2D <br> - CollisionShape2D(To Collide with physics) <br> - AudioStreamPlayer2D |
-| **Associated Game Objects** | - Player <br> - Level_Manager <br> - Hazard|
-| **Comments** | - There will be many types of packages |
+| **Group** | - rats  |
+| **Required Nodes/Components** | - CharacterBody3D (Root Node) <br> - MeshInstance3D <br> - AnimationPlayer <br> - CollisionShape3D <br> - NavigationAgent3D <br> - AudioStreamPlayer3D |
+| **Associated Game Objects** | - Player <br> - Rat_Manager <br> - Hazard <br> - Pressure Plate <br> - Cage|
+| **Comments** | - States: Idle (unrecruited), Follow, Stay, Bridge, Stack, Vehicle, Fist, Fainted <br> - On a hazard it faints, poofs, and rejoins the player after about 10 seconds |
 
-## Delivery_Zone (Prefab)
-| **Delivery_Zone** | **Game Object** |
+## Rat_Manager
+| **Rat_Manager** | **Game Object** |
 |---|---|
-| **Group** | - Delivery_Zone  |
-| **Required Nodes/Components** | - Area2D (Root Node) <br> - CollisionShape2D <br> - Label <br> - Sprite2D <br> - AudioStreamPlayer2D |
-| **Associated Game Objects** | - Packages <br> - Level_Manager |
-| **Comments** | - The location where the packages will be delivered <br> - The Label will display how many packages are required in the zone|
+| **Group** | - rats |
+| **Required Nodes/Components** | - Node (Root Node) <br> - Script tracking the rat bank, up to 5 rats out, and ability unlocks |
+| **Associated Game Objects** | - Rat <br> - Player <br> - HUD <br> - Command_Wheel |
+| **Comments** | - Holds the bank count (shown as xN in the HUD) <br> - Up to 5 rats follow the player <br> - Big abilities spawn extra rats from the bank and return them afterward <br> - Applies commands to the aimed-at rat, or all rats out if none is aimed at |
+
+## Command_Wheel
+| **Command_Wheel** | **Game Object** |
+|---|---|
+| **Group** | - UI |
+| **Required Nodes/Components** | - Control (Root Node) <br> - TextureRect per ability <br> - Label (required rat count) |
+| **Associated Game Objects** | - Rat_Manager <br> - Level_Manager |
+| **Comments** | - Pauses the game while open <br> - Shows all abilities, greyed out if the player does not have enough rats |
 
 ## Hazard (Prefab)
 | **Hazard** | **Game Object** |
 |---|---|
 | **Group** | - Hazard  |
-| **Required Nodes/Components** | - Area2D (Root Node) <br> - CollisionShape2D <br> - Sprite2D <br> - AudioStreamPlayer2D |
-| **Associated Game Objects** | - Packages <br> - Level_Manager |
-| **Comments** | - There are multiple hazards with differing sprite images and audio, but they all essentially do the same thing which is to manipulate the packages position |
+| **Required Nodes/Components** | - Area3D (Root Node) <br> - CollisionShape3D <br> - MeshInstance3D <br> - AudioStreamPlayer3D |
+| **Associated Game Objects** | - Rat <br> - Player <br> - Level_Manager |
+| **Comments** | - Types: Spikes, Electrified Floor (both floor hazards, ignored while a rat vehicle carries the player), Laser <br> - Faints rats <br> - Knocks back the player only |
 
 ## Pressure Plate (Prefab)
 | **Pressure Plate** | **Game Object** |
 |---|---|
 | **Group** | - interaction  |
-| **Required Nodes/Components** | - Area2D (Root Node) <br> - CollisionShape2D <br> - Sprite2D <br> - AudioStreamPlayer2D |
-| **Associated Game Objects** | - Player <br> - Packages <br> - Level_Manager |
-| **Comments** | - Detects if either the player or package is on top  |
+| **Required Nodes/Components** | - Area3D (Root Node) <br> - CollisionShape3D <br> - MeshInstance3D <br> - Label3D (required rat count) <br> - AudioStreamPlayer3D |
+| **Associated Game Objects** | - Rat <br> - Door <br> - Level_Manager |
+| **Comments** | - Needs 1 to 5 rats on it (exported value) <br> - **Only rats activate it** <br> - Active while the count is met |
+
+## Button (Prefab)
+| **Button** | **Game Object** |
+|---|---|
+| **Group** | - interaction  |
+| **Required Nodes/Components** | - StaticBody3D (Root Node) <br> - CollisionShape3D <br> - MeshInstance3D <br> - Timer <br> - AudioStreamPlayer3D |
+| **Associated Game Objects** | - Player <br> - Door <br> - Level_Manager |
+| **Comments** | - **Player only**, pressed with the interact key <br> - Active for a set time (5 to 15 seconds, exported value), then turns off <br> - Can be mounted on walls |
 
 ## Lever (Prefab)
 | **Lever** | **Game Object** |
 |---|---|
 | **Group** | - interaction  |
-| **Required Nodes/Components** | - Area2D (Root Node) <br> - CollisionShape2D <br> - Sprite2D <br> - AudioStreamPlayer2D |
-| **Associated Game Objects** | - Player <br> - Packages <br> - Level_Manager |
-| **Comments** | - Can be pulled by collision by both the package and player  |
+| **Required Nodes/Components** | - StaticBody3D (Root Node) <br> - CollisionShape3D <br> - MeshInstance3D <br> - AudioStreamPlayer3D |
+| **Associated Game Objects** | - Player <br> - Door <br> - Level_Manager |
+| **Comments** | - **Player only**, toggles on and off |
 
+## Door (Prefab)
+| **Door** | **Game Object** |
+|---|---|
+| **Group** | - interaction  |
+| **Required Nodes/Components** | - AnimatableBody3D (Root Node) <br> - CollisionShape3D <br> - MeshInstance3D <br> - AnimationPlayer <br> - AudioStreamPlayer3D |
+| **Associated Game Objects** | - Pressure Plate <br> - Button <br> - Lever <br> - Level_Manager |
+| **Comments** | - Listens to 1 to 3 triggers and opens only when all are active <br> - Wired to its triggers with colored lights and a cable <br> - Zone gates are doors opened by the zone's last puzzle |
+
+## Breakable Wall (Prefab)
+| **Breakable Wall** | **Game Object** |
+|---|---|
+| **Group** | - interaction  |
+| **Required Nodes/Components** | - StaticBody3D (Root Node) <br> - CollisionShape3D <br> - MeshInstance3D <br> - AudioStreamPlayer3D |
+| **Associated Game Objects** | - Rat_Manager (Giant Fist) |
+| **Comments** | - Destroyed by the Giant Fist ability |
+
+## Cage (Prefab)
+| **Cage** | **Game Object** |
+|---|---|
+| **Group** | - interaction  |
+| **Required Nodes/Components** | - StaticBody3D (Root Node) <br> - CollisionShape3D <br> - MeshInstance3D <br> - Rat (GO) children <br> - AudioStreamPlayer3D |
+| **Associated Game Objects** | - Player <br> - Key <br> - Rat_Manager |
+| **Comments** | - Holds a group of rats <br> - Opens when the player interacts with it while holding a key (uses up one key) |
+
+## Key (Prefab)
+| **Key** | **Game Object** |
+|---|---|
+| **Group** | - pickups  |
+| **Required Nodes/Components** | - Area3D (Root Node) <br> - CollisionShape3D <br> - MeshInstance3D <br> - AudioStreamPlayer3D |
+| **Associated Game Objects** | - Player <br> - HUD <br> - Cage |
+| **Comments** | - One type of key <br> - Increases the HUD key counter |
+
+## Terminal (Prefab)
+| **Terminal** | **Game Object** |
+|---|---|
+| **Group** | - interaction  |
+| **Required Nodes/Components** | - StaticBody3D (Root Node) <br> - CollisionShape3D <br> - MeshInstance3D <br> - Label (note text) |
+| **Associated Game Objects** | - Player <br> - HUD |
+| **Comments** | - Readable story notes |
+
+## Cheese (Prefab)
+| **Cheese** | **Game Object** |
+|---|---|
+| **Group** | - goal  |
+| **Required Nodes/Components** | - Area3D (Root Node) <br> - CollisionShape3D <br> - MeshInstance3D <br> - AudioStreamPlayer3D |
+| **Associated Game Objects** | - Player <br> - Level_Manager |
+| **Comments** | - In the Final Zone, touching it ends the finale scene <br> - In the Rat Hideout, it sits on the table. Touching it shows the win screen. It stays there as a trophy |
+
+## Scientist
+| **Scientist** | **Game Object** |
+|---|---|
+| **Group** | - npc |
+| **Required Nodes/Components** | - Node3D (Root Node) <br> - MeshInstance3D <br> - AnimationPlayer <br> - AudioStreamPlayer3D |
+| **Associated Game Objects** | - Level_Manager <br> - Ratazord |
+| **Comments** | - Stationary, no AI <br> - Speaks as the lab announcer <br> - Guards the cheese in the finale, and is knocked aside by Ratazord |
+
+## Ratazord
+| **Ratazord** | **Game Object** |
+|---|---|
+| **Group** | - cutscene |
+| **Required Nodes/Components** | - Node3D (Root Node) <br> - MultiMeshInstance3D (the merging rats) <br> - AnimationPlayer <br> - AudioStreamPlayer3D |
+| **Associated Game Objects** | - Rat_Manager <br> - Scientist <br> - Level_Manager |
+| **Comments** | - Scripted finale only, not playable <br> - 100 rats merge into a mech-type rat <br> - Needs 99 recruited rats before activation |
 
 ## Level_Manager
 | **Level_Manager** | **Game Object** |
 |---|---|
 | **Group** | - Levels  |
-| **Required Nodes/Components** | - Node (Root Node) <br> - Level_0# (The current Level) <br> - User_Interface <br> - Camera2D <br> - AudioStreamPlayer|
+| **Required Nodes/Components** | - Node (Root Node) <br> - Level_0# (The current area) <br> - User_Interface <br> - AudioStreamPlayer|
 | **Associated Game Objects** | N/A |
-| **Comments** | - This is the main node that everything will be played on - Will handle the swapping of Levels <br> - Will handle the camera movement <br> - Will handle the UI <br> - Will handle the background music |
+| **Comments** | - This is the main node that everything will be played on <br> - Will handle moving between areas (pipes) <br> - Will handle the UI <br> - Will handle the background music <br> - Tracks zone completion for sealing and unsealing the final pipe |
 
 ## User_Interface
 | **User_Interface** | **Game Object** |
 |---|---|
 | **Group** | - N/A |
-| **Required Nodes/Components** | - CanvasLayer (Root Node) <br> - Main_Menu (GO) <br> - Settings_Menu (GO) <br> - Win_Menu (GO) <br> - Lose_Menu (GO) <br> - HUD (GO) |
+| **Required Nodes/Components** | - CanvasLayer (Root Node) <br> - Main_Menu (GO) <br> - Settings_Menu (GO) <br> - Win_Menu (GO) <br> - HUD (GO) <br> - Command_Wheel (GO) |
 | **Associated Game Objects** | - Level_Manager |
-| **Comments** | - This will contain all User Interfaces of the game, like the menus |
+| **Comments** | - This will contain all User Interfaces of the game, like the menus <br> - No Lose menu, because nothing in the game can end the run |
 
 ## Main_Menu
 | **Main_Menu** | **Game Object** |
@@ -120,7 +266,7 @@ The game will be released as a Windows Executable
 | **Settings_Menu** | **Game Object** |
 |---|---|
 | **Group** | - UI |
-| **Required Nodes/Components** | - Control (Root Node) <br> - Button <br> - Label <br> - AudioStreamPlayer|
+| **Required Nodes/Components** | - Control (Root Node) <br> - Button <br> - Label <br> - HSlider (volume) <br> - AudioStreamPlayer|
 | **Associated Game Objects** | - Level_Manager |
 | **Comments** | - This will be the UI that displays game controls <br> - Allows the user to change the volume for sounds <br> - Has a back button to return to Main_Menu |
 
@@ -128,71 +274,98 @@ The game will be released as a Windows Executable
 | **HUD** | **Game Object** |
 |---|---|
 | **Group** | - UI |
-| **Required Nodes/Components** | - Control (Root Node) <br> - Label <br> - TextureProgressBar |
+| **Required Nodes/Components** | - Control (Root Node) <br> - TextureRect (rat sticker) <br> - Label (rat multiplier, e.g. x20) <br> - Label (key counter) <br> - TextureRect (crosshair) |
+| **Associated Game Objects** | - Rat_Manager <br> - Player <br> - Level_Manager |
+| **Comments** | - Rat sticker is a photo-realistic image with an xN multiplier <br> - Shows the key counter and the crosshair |
+
+## Win_Menu
+| **Win_Menu** | **Game Object** |
+|---|---|
+| **Group** | - UI |
+| **Required Nodes/Components** | - Control (Root Node) <br> - Button <br> - Label |
 | **Associated Game Objects** | - Level_Manager |
-| **Comments** | - This will be the HUD displaying the level objectives as well as the kicking meters |
+| **Comments** | - Shown when the player touches the cheese on the hideout table <br> - Has a button to keep playing |
 
-
-## Level 01
+## Level 01 (Tutorial)
 | **Level 01** | **Game Object** |
 |---|---|
 | **Group** | - Levels  |
-| **Required Nodes/Components** | - Node2D (Root Node) <br> - Player (GO) <br> - Package (GO) <br> - Delivery_Zone (GO) <br> - Hazard (GO) <br> - TileMap / TileMapLayer |
+| **Required Nodes/Components** | - Node3D (Root Node) <br> - Player (GO) <br> - Rat (GO) <br> - Pressure Plate, Button, Lever, Door (GO) <br> - Hazard (GO) <br> - GridMap or MeshInstance3D level geometry <br> - NavigationRegion3D |
 | **Associated Game Objects** | - Level_Manager |
-| **Comments** | - Levels get increasingly difficult as the level increases <br> - Move on to next level when all packages delivered |
+| **Comments** | - The other areas (Rat Hideout, Left, Right, Final) use the same structure |
 
 
 
 # Node/Component List
 
-| **CharacterBody2D** | **Node** |
+| **CharacterBody3D** | **Node** |
 |---|---|
-| **Description** | - Handles player movement and collisions with the level <br> - Will be used as the root node for the Player Game Object |
+| **Description** | - Handles movement and collisions with the level <br> - Root node for the Player and Rat Game Objects |
 | **Comments** | - Provided by Godot |
 
-| **RigidBody2D** | **Node** |
+| **StaticBody3D / AnimatableBody3D** | **Node** |
 |---|---|
-| **Description** | - Gives package physics <br> - Will be used as the root node for the Package Game Object |
+| **Description** | - Solid objects in the level <br> - Used for buttons, levers, walls, cages, and moving doors |
 | **Comments** | - Provided by Godot |
 
-| **AnimatedSprite2D** | **Node** |
+| **MeshInstance3D** | **Node** |
 |---|---|
-| **Description** | - Responsible for handling our animations for Game Objects |
+| **Description** | - Displays a 3D model (low-poly models made in Blender) |
 | **Comments** | - Provided by Godot |
 
-| **Sprite2D** | **Node** |
+| **MultiMeshInstance3D** | **Node** |
 |---|---|
-| **Description** | - Displays a 2D image <br> - Used for Delivery Zone |
+| **Description** | - Draws many copies of a mesh cheaply <br> - Used for the large crowd of rats in the Ratazord sequence |
 | **Comments** | - Provided by Godot |
 
-| **CollisionShape2D** | **Node** |
+| **AnimationPlayer** | **Node** |
 |---|---|
-| **Description** | - Defines the character's collision boundaries and allows it to interact with other objects and the environment with engine physics |
+| **Description** | - Plays animations for models, doors, and the finale cutscene |
 | **Comments** | - Provided by Godot |
 
-| **Area2D** | **Node** |
+| **CollisionShape3D** | **Node** |
 |---|---|
-| **Description** | - Will be used to detect physics bodies entering or exiting. <br> - When the package is in kicking range <br> - When the package is in the delivery zone |
+| **Description** | - Defines collision boundaries and allows objects to interact with the environment with engine physics |
 | **Comments** | - Provided by Godot |
 
-| **Camera2D** | **Node** |
+| **Area3D** | **Node** |
 |---|---|
-| **Description** | - Allows the player to view the game by following game objects in the scene <br> - Camera will follow the Player Game Object <br> - When Player kicks a package, while the package is in the air the camera will follow the package <br> - When package touches the ground, the camera will smoothly go back to following the player |
+| **Description** | - Detects bodies entering or exiting <br> - Used for pressure plates, hazards, key pickups, and the cheese |
+| **Comments** | - Provided by Godot |
+
+| **RayCast3D** | **Node** |
+|---|---|
+| **Description** | - Fires a ray from the center of the screen to find the rat under the crosshair |
+| **Comments** | - Provided by Godot |
+
+| **NavigationAgent3D / NavigationRegion3D** | **Node** |
+|---|---|
+| **Description** | - Lets rats path to the player and to commanded positions |
+| **Comments** | - Provided by Godot |
+
+| **SpringArm3D / Camera3D** | **Node** |
+|---|---|
+| **Description** | - Third-person over-the-shoulder camera that follows the Player <br> - Can switch to first-person with a key |
+| **Comments** | - Provided by Godot |
+
+| **Timer** | **Node** |
+|---|---|
+| **Description** | - Button active time <br> - Fainted rat rejoin delay (about 10 seconds) |
 | **Comments** | - Provided by Godot |
 
 | **Node** | **Node** |
 |---|---|
-| **Description** | - Base Node that's used to organize game objects <br> Root Node for Level_Manager |
+| **Description** | - Base Node that's used to organize game objects <br> Root Node for Level_Manager and Rat_Manager |
 | **Comments** | - Provided by Godot |
 
-| **Node2D** | **Node** |
+| **Node3D** | **Node** |
 |---|---|
-| **Description** | - A 2D Base Node with position, rotation, and scale that's used to organize game objects. <br> Root Node for each Level |
+| **Description** | - A 3D Base Node with position, rotation, and scale that's used to organize game objects. <br> Root Node for each Level |
 | **Comments** | - Provided by Godot |
 
-| **TileMapLayer** | **Node** |
+| **GridMap** | **Node** |
 |---|---|
-| **Description** | - Will be used to draw the levels <br> - Used by each Level |
+| **Description** | - Can be used to build the lab levels from tiles <br> - Used by each Level (optional) |
 | **Comments** | - Provided by Godot |
 
 | **CanvasLayer** | **Node** |
@@ -202,7 +375,7 @@ The game will be released as a Windows Executable
 
 | **Control** | **Node** |
 |---|---|
-| **Description** | - Base node for UI panels <br> - Root node for all Menus and HUD  |
+| **Description** | - Base node for UI panels <br> - Root node for all Menus, the HUD and the Command_Wheel  |
 | **Comments** | - Provided by Godot |
 
 | **Button** | **Node** |
@@ -210,14 +383,14 @@ The game will be released as a Windows Executable
 | **Description** | - Clickable UI Element <br> - Used to press Play, Exit, Back... etc |
 | **Comments** | - Provided by Godot |
 
-| **Label** | **Node** |
+| **Label / Label3D** | **Node** |
 |---|---|
-| **Description** | - Displays text <br> - Used in all User_Interface Game Objects |
+| **Description** | - Displays text <br> - Used in the User_Interface Game Objects and for the rat count on pressure plates |
 | **Comments** | - Provided by Godot |
 
-| **TextureProgressBar (Subject to change)** | **Node** | 
+| **TextureRect** | **Node** |
 |---|---|
-| **Description** | - Displays a progress bar <br> - Used for kick-power |
+| **Description** | - Displays an image in the UI <br> - Used for the HUD rat sticker, crosshair, and wheel icons |
 | **Comments** | - Provided by Godot |
 
 | **AudioStreamPlayer** | **Node** |
@@ -225,7 +398,7 @@ The game will be released as a Windows Executable
 | **Description** | - Plays non-positional audio <br> - Used for background music and menu SFX |
 | **Comments** | - Provided by Godot |
 
-| **AudioStreamPlayer2D** | **Node** |
+| **AudioStreamPlayer3D** | **Node** |
 |---|---|
 | **Description** | - Plays positional audio <br> - Used for in-game SFX  |
 | **Comments** | - Provided by Godot |
