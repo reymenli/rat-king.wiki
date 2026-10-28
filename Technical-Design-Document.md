@@ -27,6 +27,8 @@ stateDiagram-v2
     WinScreen --> Hideout: Continue playing
 ```
 
+[image of whole-map layout showing how the areas connect here]
+
 # Scene List
 All gameplay areas are one big level. The scenes below are the areas of that map and can be loaded as separate Godot scenes inside the Level_Manager.
 
@@ -90,23 +92,43 @@ All gameplay areas are one big level. The scenes below are the areas of that map
 # Level Designs
 
 ## Tutorial
+[image of Tutorial level layout here]
+
 TBD. Needs one example of each of: a pressure plate (Stay), a high button (Stack), a spike gap (Bridge), a lever, a door, a cage with a key, and the command wheel.
 
 ## Left Zone
+[image of Left Zone level layout here]
+
 TBD.
 
 ## Right Zone
+[image of Right Zone level layout here]
+
 TBD.
 
 ## Final Zone
+[image of Final Zone level layout here]
+
 TBD. Ends with the scientist encounter and the Ratazord finale.
 
 ## Rat Distribution
+[image of rat and cage placement map here]
+
 There are 100 rats on the map. How many are free versus caged, and how many are in each area, is still **TBD** (suggested: about 30 free and 70 in about 10 cages, one key per cage). Constraint: 99 rats must be recruitable before the scientist, so rats must not be placed in areas the player cannot return to.
 
 
 # Game Objects / Component Diagrams
 ## Main Menu
+[image of Main Menu node tree here]
+
+## Player
+[image of Player node tree here]
+
+## Rat and Rat_Manager
+[image of Rat state machine diagram here]
+
+## Command_Wheel
+[image of Command_Wheel node tree here]
 
 # Game Object List
 
@@ -406,16 +428,106 @@ There are 100 rats on the map. How many are free versus caged, and how many are 
 # Art List
 
 ## Visual Assets
+All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot). Textures, UI and HUD art are made in Aseprite. The only exception is the HUD rat sticker, which is a photo-realistic image.
 
-| TBD... | Details |
+### Characters
+
+| Rat King | Details |
 |---|---|
-| **Description** | TBD... |
-| **Format** | Blender Model file  |
-| **Animated Sequences** | TBD... |
-| **Comments** | TBD... |
-| **Concept Art** |  |
+| **Description** | The player. A mutant rat that walks upright on two feet, wearing a suit and sunglasses |
+| **Format** | Blender Model file (rigged) |
+| **Animated Sequences** | Idle, walk, run, jump, land, press button / pull lever, open cage, knockback ("ow") from a hazard, command gesture, victory pose |
+| **Comments** | Needs a first-person arms/hands view or a hidden head for the first-person camera |
+| **Concept Art** | [image of Rat King concept art here] |
+
+| Rat | Details |
+|---|---|
+| **Description** | The squad rat. Low-poly lab rat, shown in the world, in cages, and in the HUD as a photo-real sticker |
+| **Format** | Blender Model file (rigged) |
+| **Animated Sequences** | Idle, run, sit (Stay), recruited cheer, Bridge pose, Stack pose, Vehicle carry pose, Fist form and punch, faint, poof (disappear), rejoin (appear), Ratazord merge |
+| **Comments** | There are up to 100 rats in the map, so keep the model very low-poly. Several color variants make the crowd look varied. Needs to work with `MultiMeshInstance3D` for the Ratazord finale |
+| **Concept Art** | [image of Rat concept art and color variants here] |
+
+| Scientist | Details |
+|---|---|
+| **Description** | The scientist running the experiment. Guards the cheese in the finale. Also seen earlier through a window or on a monitor |
+| **Format** | Blender Model file (rigged) |
+| **Animated Sequences** | Idle, talking gesture, surprised reaction, knocked aside by Ratazord |
+| **Comments** | Does not move around or fight |
+| **Concept Art** | [image of Scientist concept art here] |
+
+| Ratazord | Details |
+|---|---|
+| **Description** | Giant mech-type rat formed by all the rats merging together |
+| **Format** | Blender Model file (rigged) plus the merging crowd of Rat models |
+| **Animated Sequences** | Rats run together, merge into the mech, roar or pose, shove the scientist aside |
+| **Comments** | Finale cutscene only. Not playable |
+| **Concept Art** | [image of Ratazord concept art here] |
+
+### Interactables and Pickups
+
+| Asset | Description | Format | Animated Sequences | Concept Art |
+|---|---|---|---|---|
+| **Pressure Plate** | Floor plate with a number decal and fill dots that show how many rats are needed | Blender Model file | Press down, release, dots filling | [image of pressure plate here] |
+| **Button** | Wall-mountable button with a timer glow | Blender Model file | Press, active glow draining, reset | [image of button here] |
+| **Lever** | Player-only toggle | Blender Model file | Flip on, flip off | [image of lever here] |
+| **Door / Gate** | Wired door. Variants: lab door, zone gate | Blender Model file | Open, close, flash when triggered | [image of doors and gates here] |
+| **Wiring** | Color-matched cable and lights from a trigger to its door | Blender Model file, plus emissive texture | Light on, light draining, pulse | [image of wiring here] |
+| **Breakable Wall** | Visibly cracked wall that Giant Fist breaks | Blender Model file, plus broken version or debris | Break apart | [image of breakable wall here] |
+| **Cage** | Metal cage holding a group of rats | Blender Model file | Idle shake, open, door swings | [image of cage here] |
+| **Key** | The one type of key | Blender Model file | Idle spin, pickup | [image of key here] |
+| **Terminal** | Readable computer terminal for story notes | Blender Model file, plus screen texture | Screen flicker | [image of terminal here] |
+| **Cheese** | The goal. Used in the Final Zone and on the Rat Hideout table | Blender Model file | Idle glow and spin | [image of cheese here] |
+| **Rat Car (Vehicle)** | The rats carrying the player. Reuses the Rat model | Uses Rat animations | Carry loop | [image of Vehicle here] |
+
+### Hazards
+
+| Asset | Description | Format | Animated Sequences | Concept Art |
+|---|---|---|---|---|
+| **Spikes** | Floor spike pit. Floor hazard | Blender Model file | Idle, optional pop-up | [image of spikes here] |
+| **Electrified Floor** | Floor panels with sparks. Floor hazard | Blender Model file, plus emissive texture | Spark loop | [image of electrified floor here] |
+| **Laser** | Emitter and beam. Not stopped by the Vehicle | Blender Model file, plus beam material | Beam hum, on/off | [image of laser here] |
+
+### Environment
+
+| Asset | Description | Format | Comments | Concept Art |
+|---|---|---|---|---|
+| **Lab tile kit** | White tiles for floors, walls, ceilings, corners, doorways, windows | Blender Model files | Used with GridMap | [image of lab tile kit here] |
+| **Lab props** | Tables, shelves, test chambers, cameras, monitors, vents, lights | Blender Model files | Fills the zones | [image of lab props here] |
+| **Sewage pipe** | The pipe at the end of the Tutorial and the pipes in the hub that lead to each zone | Blender Model files | The final pipe has a sealed version | [image of sewage pipes here] |
+| **Rat Hideout set** | The hub: nest decor, junk furniture, the cheese trophy table | Blender Model files | Different look from the clean lab | [image of Rat Hideout here] |
+| **Zone themes** | Props that make the Left, Right, and Final Zones feel different | Blender Model files | TBD per zone | [image of each zone's look here] |
+| **Textures** | Tile, metal, concrete, pipe, and cage textures | PNG from Aseprite | Keep a shared palette | [image of palette and textures here] |
+
+### UI / HUD
+
+| Asset | Description | Format | Concept Art |
+|---|---|---|---|
+| **Rat sticker** | Photo-realistic rat image with the xN multiplier | PNG | [image of rat sticker here] |
+| **Key icon** | Key counter icon | PNG | [image of key icon here] |
+| **Crosshair** | Center crosshair, plus a highlighted state when aimed at a rat | PNG | [image of crosshair here] |
+| **Command wheel** | Wheel background, 8 ability icons (Follow, Stay, Bridge, Stack, Vehicle, Giant Fist, Ratazord, "???"), greyed-out and selected states, required rat count labels | PNG | [image of command wheel art here] |
+| **Interact prompt** | "Press E" prompt for buttons, levers, cages, terminals | PNG | [image of interact prompt here] |
+| **Main Menu** | Background, game logo, Play, Settings, Exit buttons | PNG | [image of main menu here] |
+| **Settings Menu** | Background, volume sliders, controls list, Back button | PNG | [image of settings menu here] |
+| **Win Screen** | Win message and Continue button | PNG | [image of win screen here] |
+| **Narration / announcer text box** | Subtitle box for self-narration and the scientist's lines | PNG | [image of subtitle box here] |
+
+### Visual Effects
+
+| Effect | Description | Format | Concept Art |
+|---|---|---|---|
+| **Poof** | Cloud when a rat faints and when it rejoins | Godot particles | [image of poof effect here] |
+| **Sparks** | Electrified floor sparks | Godot particles | [image of sparks here] |
+| **Laser beam** | Laser glow | Godot material | [image of laser beam here] |
+| **Wall break** | Debris when the Giant Fist breaks a wall | Godot particles | [image of wall break effect here] |
+| **Wire glow** | Light on, light draining, and trigger flash on doors | Emissive material | [image of wire glow here] |
+| **Ratazord merge** | Glow as the rats combine | Godot particles | [image of merge effect here] |
+| **Command wheel pause** | Dim or blur overlay when the wheel is open | Godot shader | [image of wheel pause overlay here] |
 
 ## Audio Assets
+
+### Music
 
 | Main theme | Details |
 |---|---|
@@ -432,3 +544,50 @@ There are 100 rats on the map. How many are free versus caged, and how many are 
 | **Format** | MP3, 44.1 kHz, 24-bit, 128kbps |
 | **Comments** | TBD... |
 | **Concept Art** | TBD... |
+
+| Rat Hideout Theme | Details |
+|---|---|
+| **Description** | Calmer, warmer track for the rat hideout, so it feels like a safe place compared to the lab |
+| **Type** | Music |
+| **Format** | MP3, 44.1 kHz, 24-bit, 128kbps |
+| **Comments** | Loops |
+| **Concept Art** | N/A |
+
+| Finale Theme | Details |
+|---|---|
+| **Description** | Builds up during the scientist encounter and peaks when Ratazord forms |
+| **Type** | Music |
+| **Format** | MP3, 44.1 kHz, 24-bit, 128kbps |
+| **Comments** | Plays in the Final Zone finale only |
+| **Concept Art** | N/A |
+
+| Win Jingle | Details |
+|---|---|
+| **Description** | Short celebration when the player touches the cheese on the hideout table |
+| **Type** | Music |
+| **Format** | MP3, 44.1 kHz, 24-bit, 128kbps |
+| **Comments** | Plays once with the win screen |
+| **Concept Art** | N/A |
+
+### Sound Effects
+All sound effects are made in FL Studio. Format: WAV, 44.1 kHz, 16-bit.
+
+| Group | Sounds |
+|---|---|
+| **Rat King** | Footsteps, jump, land, interact, knockback ("ow") |
+| **Rats** | Squeaks (recruited, Follow, Stay), footsteps, faint, poof, rejoin, cage rattle |
+| **Commands** | Wheel open, wheel close, hover and select, locked ability buzz, Bridge forming, Stack forming, Vehicle on and off, Giant Fist form and punch, Ratazord merge, stomp, shove |
+| **Interactables** | Pressure plate press and release, button press, timer ticking in the last 3 seconds, lever flip, door open and close, cage open, key pickup, terminal beep, wall break |
+| **Hazards** | Spikes, electric zap, laser hum |
+| **Environment** | Lab ambience, hideout ambience, pipe travel |
+| **UI** | Button hover, button click, menu back, win |
+
+### Voice
+
+| Voice | Details |
+|---|---|
+| **Description** | The Rat King's self-narration (tutorial instructions and notes on the surroundings) and the scientist's announcer lines |
+| **Type** | Voice, or text-only subtitles if there's no time to record |
+| **Format** | WAV, 44.1 kHz, 16-bit |
+| **Comments** | Line list is TBD. Needs a subtitle box either way |
+| **Concept Art** | N/A |
