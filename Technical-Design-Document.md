@@ -296,9 +296,9 @@ There are 100 rats on the map. How many are free versus caged, and how many are 
 | **Dialogue_Box** | **Game Object** |
 |---|---|
 | **Group** | - UI |
-| **Required Nodes/Components** | - Control (Root Node) <br> - TextureRect (speaker headshot) <br> - Label (speaker name) <br> - RichTextLabel (line of text) <br> - AudioStreamPlayer |
+| **Required Nodes/Components** | - Control (Root Node) <br> - NinePatchRect (dark-blue banner) <br> - TextureRect (speaker headshot, bottom-left, overlaps the banner) <br> - Label (speaker name tag, top-left of the banner) <br> - RichTextLabel (line of text) <br> - TextureRect (advance arrow, bottom-right) <br> - AudioStreamPlayer |
 | **Associated Game Objects** | - Level_Manager <br> - Player <br> - Scientist |
-| **Comments** | - Persona 3-inspired: speaker headshot, name, and text <br> - Speakers are the Rat King (internal narration) and the Scientist (announcer) <br> - Triggered by scripted points in each area and in the finale <br> - Does not pause the game, except during the finale |
+| **Comments** | - Persona 3 Reload-inspired: wide banner at the bottom of the screen, large headshot overlapping the banner on the left, name tag, text, and an advance arrow <br> - Advance with a key press <br> - Text can appear one letter at a time with a blip sound <br> - Optional: Log, Auto, and Fast-forward buttons <br> - Speakers are the Rat King (internal narration) and the Scientist (announcer) <br> - Triggered by scripted points in each area and in the finale <br> - Does not pause the game, except during the finale |
 
 ## Win_Menu
 | **Win_Menu** | **Game Object** |
@@ -510,8 +510,8 @@ All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot)
 | **Main Menu** | Background, game logo, Play, Settings, Exit buttons | PNG | [image of main menu here] |
 | **Settings Menu** | Background, volume sliders, controls list, Back button | PNG | [image of settings menu here] |
 | **Win Screen** | Win message and Continue button | PNG | [image of win screen here] |
-| **Dialogue box** | Persona 3-inspired box with a speaker headshot, name plate, and text area | PNG | [image of dialogue box here] |
-| **Speaker headshots** | Headshots for the Rat King and the Scientist. Variants for expressions (neutral, surprised, smug) | PNG | [image of Rat King and Scientist headshots here] |
+| **Dialogue box** | Persona 3 Reload-inspired banner (dark blue, angled left edge), name tag, and advance arrow | PNG (9-slice) | [image of dialogue box here] |
+| **Speaker headshots** | Large stylized bust-style headshots for the Rat King and the Scientist with an outline and a flat color backing, like Persona. Variants for expressions (neutral, surprised, smug) | PNG | [image of Rat King and Scientist headshots here] |
 
 ### Visual Effects
 
