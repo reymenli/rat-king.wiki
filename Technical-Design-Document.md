@@ -234,6 +234,28 @@ The game will be released as a Windows Executable
 
 ## Visual Assets
 
+| TBD... | Details |
+|---|---|
+| **Description** | TBD... |
+| **Format** | <Blender Model file> |
+| **Animated Sequences** | TBD... |
+| **Comments** | TBD... |
+| **Concept Art** |  |
+
 ## Audio Assets
 
+| Main theme | Details |
+|---|---|
+| **Description** | Main theme that plays during the main menu and settings |
+| **Type** | Music |
+| **Format** | MP3, 44.1 kHz, 24-bit, 128kbps |
+| **Comments** | TBD... |
+| **Concept Art** |  |
 
+| Level Theme | Details |
+|---|---|
+| **Description** | The basic level theme. |
+| **Type** | music |
+| **Format** | MP3, 44.1 kHz, 24-bit, 128kbps |
+| **Comments** | TBD... |
+| **Concept Art** | TBD... |
