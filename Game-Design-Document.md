@@ -4,7 +4,11 @@ Rat King is a 3D puzzle-adventure with squad-commands and action RTS game. You'r
 
 This game will play similar to Portal 2 with the levels and lab theme, Llamalandia with it's squad-command and animal collecting mechanics, and the hit game Cheesecape by Yuppixx that brought us the Rat concept.
 
+[image of Rat King character concept art here]
+
 **Setting:** "Sterile Testing Environments unbeknownst to the rats." They are literally lab rats in a lab. They are being tested on without knowing it, which leads to the "disappearance" of rats.
+
+[image of lab environment concept art here]
 
 **Rating target:** E. Rats never "die". They faint and then poof away (see Conflict).
 
@@ -22,7 +26,13 @@ The Rat King is a mutant rat that walks upright on two feet.
 
 **Camera:** Third-person over-the-shoulder, similar to GTA V. A center crosshair is used to aim at rats. The mouse moves the camera. A key toggles first-person perspective.
 
+[image of third-person camera view with center crosshair here]
+
+[image of first-person view here]
+
 ### Commands
+[image of command wheel with all abilities here]
+
 Commands are chosen from a **radial command wheel**. The game **pauses** while the wheel is open. All abilities are visible on the wheel, and any ability the player does not have enough rats for is greyed out.
 
 **Rats out vs. rat bank:** Up to **5 rats** physically follow the Rat King at a time. The HUD "xN" is the total **bank** of recruited rats. Big abilities temporarily spawn extra rats from the bank, then return them to it when the ability ends.
@@ -40,9 +50,23 @@ Commands are chosen from a **radial command wheel**. The game **pauses** while t
 | **Ratazord** | 100 | Unlocked at the finale. The rats combine into a giant mech-type rat (see Story) |
 | **TBD** | - | Locked "???" slot on the wheel |
 
+[image of Stay on a pressure plate example here]
+
+[image of Bridge across spikes example here]
+
+[image of Stack to reach a high button example here]
+
+[image of Vehicle (Rat Car) hoverboard here]
+
+[image of Giant Fist breaking a wall here]
+
+[image of Ratazord here]
+
 The Bridge and Stack abilities are always free. Vehicle, Giant Fist and Ratazord are gated by the number of rats recruited.
 
 ### Levels
+[image of whole-map layout diagram (Tutorial, Hideout, Left, Right, Final) here]
+
 The game is **one big level** made of connected areas. Every area is in the lab except the rat hideout.
 
 1. **Tutorial** (lab). Teaches movement, the crosshair, and the commands. It ends at a sewage pipe.
@@ -51,9 +75,13 @@ The game is **one big level** made of connected areas. Every area is in the lab 
 4. **Right Zone** (lab). Left and Right can be done in either order.
 5. **Final Zone** (lab). Unlocked after Left and Right are complete. Ends at the scientist and the cheese.
 
+[image of Rat Hideout concept art here]
+
 After the final zone, the player returns to the hideout with the cheese.
 
 **Interactables**
+
+[image of all interactables (plate, button, lever, door, breakable wall, cage, key, terminal) here]
 
 | Object | Used with | Behavior |
 |---|---|---|
@@ -69,6 +97,8 @@ After the final zone, the player returns to the hideout with the cheese.
 
 **Wiring:** Every trigger is connected to its door by visible color-matched lights and a short cable. The door flashes when its trigger activates. While a button's timer runs, the wiring light drains.
 
+[image of wiring from a trigger to a door here]
+
 **Recruiting rats:** Idle rats in the world join when the player aims at them and uses Follow. Rats locked in cages join when the cage is opened with a key. There are **100 rats** placed across the map, many of them grouped in cages.
 
 ## Objectives
@@ -77,6 +107,9 @@ Find and recruit all the rats, solve the lab puzzles in each zone, reach the sci
 The player needs to have recruited **99 rats** (every rat except the last one, who is behind the scientist) to use Ratazord. The player can go back through the open map for missed rats. The hub shows an x/100 counter.
 
 **Ending:**
+
+[image of finale storyboard (scientist, final rat, Ratazord, cheese) here]
+
 1. The player finds the scientist guarding the cheese, with the final rat behind him.
 2. The player activates Ratazord from the wheel.
 3. The final rat runs over and becomes the 100th rat. The rats merge into Ratazord and knock the scientist out of the way (in-engine scripted cutscene).
@@ -89,24 +122,40 @@ The player needs to have recruited **99 rats** (every rat except the last one, w
 
 The Rat King cannot faint. If the King touches a hazard, they get a knockback and an "ow" animation. There is no reset or game-over.
 
+[image of hazards (spikes, electrified floor, laser) here]
+
+[image of rat fainting and poofing here]
+
 The scientist is not a fighter. There is no combat in the game.
 
 ## Menus and Interfaces
 ### HUD
+[image of HUD mockup (rat sticker x20, key counter, crosshair) here]
+
 - A sticker-like, photo-realistic rat image with a multiplier next to it, for example **x20** if the player has recruited 20 rats.
 - A **key counter**.
 - A center **crosshair**.
 - Command wheel (opened with a held key, pauses the game).
 ### Main Menu
+[image of main menu mockup here]
+
 Play, Settings, and Exit buttons.
 ### Settings
+[image of settings menu mockup here]
+
 Volume and a list of the game controls. Back button to return to the Main Menu.
 ### Win Screen
+[image of win screen mockup here]
+
 Shown when the player touches the cheese on the hideout table. The player can then continue playing.
 
 ## Characters and Story
 ### Story
+[image of Rat King character sheet here]
+
 **The Rat King** (the player) is a mutant rat with a developed brain who narrates their own thoughts. Self-narration gives the tutorial instructions and comments on the surroundings.
+
+[image of Scientist concept art here]
 
 **The Scientist** runs the experiment. They act as the lab announcer, speaking about the experiment on the rat. They are only glimpsed before the end, for example through a window or on a monitor, and guard the cheese in the finale.
 
