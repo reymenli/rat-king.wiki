@@ -44,7 +44,7 @@ All gameplay areas are one big level. The scenes below are the areas of that map
 |---|---|
 | **Objective** | - Teach movement, the crosshair, the command wheel, and the first commands (Follow, Stay, Bridge, Stack) <br> - Player finds and recruits the first rats and reaches the sewage pipe |
 | **Outgoing Transitions** | - TO Hideout WHEN Player enters the sewage pipe |
-| **Comments** | - Self-narration gives the instructions <br> - In the lab. Built by Person A |
+| **Comments** | - Internal narration (dialogue box) gives the instructions <br> - In the lab. Built by Person A |
 
 ## Rat Hideout - Scene 02
 | **Rat Hideout - Scene 02** | **Descriptions** |
@@ -228,14 +228,6 @@ There are 100 rats on the map. How many are free versus caged, and how many are 
 | **Associated Game Objects** | - Player <br> - HUD <br> - Cage |
 | **Comments** | - One type of key <br> - Increases the HUD key counter |
 
-## Terminal (Prefab)
-| **Terminal** | **Game Object** |
-|---|---|
-| **Group** | - interaction  |
-| **Required Nodes/Components** | - StaticBody3D (Root Node) <br> - CollisionShape3D <br> - MeshInstance3D <br> - Label (note text) |
-| **Associated Game Objects** | - Player <br> - HUD |
-| **Comments** | - Readable story notes |
-
 ## Cheese (Prefab)
 | **Cheese** | **Game Object** |
 |---|---|
@@ -250,7 +242,7 @@ There are 100 rats on the map. How many are free versus caged, and how many are 
 | **Group** | - npc |
 | **Required Nodes/Components** | - Node3D (Root Node) <br> - MeshInstance3D <br> - AnimationPlayer <br> - AudioStreamPlayer3D |
 | **Associated Game Objects** | - Level_Manager <br> - Ratazord |
-| **Comments** | - Stationary, no AI <br> - Speaks as the lab announcer <br> - Guards the cheese in the finale, and is knocked aside by Ratazord |
+| **Comments** | - Stationary, no AI <br> - Speaks as the lab announcer through the Dialogue_Box <br> - Guards the cheese in the finale, and is knocked aside by Ratazord |
 
 ## Ratazord
 | **Ratazord** | **Game Object** |
@@ -272,7 +264,7 @@ There are 100 rats on the map. How many are free versus caged, and how many are 
 | **User_Interface** | **Game Object** |
 |---|---|
 | **Group** | - N/A |
-| **Required Nodes/Components** | - CanvasLayer (Root Node) <br> - Main_Menu (GO) <br> - Settings_Menu (GO) <br> - Win_Menu (GO) <br> - HUD (GO) <br> - Command_Wheel (GO) |
+| **Required Nodes/Components** | - CanvasLayer (Root Node) <br> - Main_Menu (GO) <br> - Settings_Menu (GO) <br> - Win_Menu (GO) <br> - HUD (GO) <br> - Command_Wheel (GO) <br> - Dialogue_Box (GO) |
 | **Associated Game Objects** | - Level_Manager |
 | **Comments** | - This will contain all User Interfaces of the game, like the menus <br> - No Lose menu, because nothing in the game can end the run |
 
@@ -299,6 +291,14 @@ There are 100 rats on the map. How many are free versus caged, and how many are 
 | **Required Nodes/Components** | - Control (Root Node) <br> - TextureRect (rat sticker) <br> - Label (rat multiplier, e.g. x20) <br> - Label (key counter) <br> - TextureRect (crosshair) |
 | **Associated Game Objects** | - Rat_Manager <br> - Player <br> - Level_Manager |
 | **Comments** | - Rat sticker is a photo-realistic image with an xN multiplier <br> - Shows the key counter and the crosshair |
+
+## Dialogue_Box
+| **Dialogue_Box** | **Game Object** |
+|---|---|
+| **Group** | - UI |
+| **Required Nodes/Components** | - Control (Root Node) <br> - TextureRect (speaker headshot) <br> - Label (speaker name) <br> - RichTextLabel (line of text) <br> - AudioStreamPlayer |
+| **Associated Game Objects** | - Level_Manager <br> - Player <br> - Scientist |
+| **Comments** | - Persona 3-inspired: speaker headshot, name, and text <br> - Speakers are the Rat King (internal narration) and the Scientist (announcer) <br> - Triggered by scripted points in each area and in the finale <br> - Does not pause the game, except during the finale |
 
 ## Win_Menu
 | **Win_Menu** | **Game Object** |
@@ -476,7 +476,6 @@ All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot)
 | **Breakable Wall** | Visibly cracked wall that Giant Fist breaks | Blender Model file, plus broken version or debris | Break apart | [image of breakable wall here] |
 | **Cage** | Metal cage holding a group of rats | Blender Model file | Idle shake, open, door swings | [image of cage here] |
 | **Key** | The one type of key | Blender Model file | Idle spin, pickup | [image of key here] |
-| **Terminal** | Readable computer terminal for story notes | Blender Model file, plus screen texture | Screen flicker | [image of terminal here] |
 | **Cheese** | The goal. Used in the Final Zone and on the Rat Hideout table | Blender Model file | Idle glow and spin | [image of cheese here] |
 | **Rat Car (Vehicle)** | The rats carrying the player. Reuses the Rat model | Uses Rat animations | Carry loop | [image of Vehicle here] |
 
@@ -507,11 +506,12 @@ All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot)
 | **Key icon** | Key counter icon | PNG | [image of key icon here] |
 | **Crosshair** | Center crosshair, plus a highlighted state when aimed at a rat | PNG | [image of crosshair here] |
 | **Command wheel** | Wheel background, 8 ability icons (Follow, Stay, Bridge, Stack, Vehicle, Giant Fist, Ratazord, "???"), greyed-out and selected states, required rat count labels | PNG | [image of command wheel art here] |
-| **Interact prompt** | "Press E" prompt for buttons, levers, cages, terminals | PNG | [image of interact prompt here] |
+| **Interact prompt** | "Press E" prompt for buttons, levers, cages | PNG | [image of interact prompt here] |
 | **Main Menu** | Background, game logo, Play, Settings, Exit buttons | PNG | [image of main menu here] |
 | **Settings Menu** | Background, volume sliders, controls list, Back button | PNG | [image of settings menu here] |
 | **Win Screen** | Win message and Continue button | PNG | [image of win screen here] |
-| **Narration / announcer text box** | Subtitle box for self-narration and the scientist's lines | PNG | [image of subtitle box here] |
+| **Dialogue box** | Persona 3-inspired box with a speaker headshot, name plate, and text area | PNG | [image of dialogue box here] |
+| **Speaker headshots** | Headshots for the Rat King and the Scientist. Variants for expressions (neutral, surprised, smug) | PNG | [image of Rat King and Scientist headshots here] |
 
 ### Visual Effects
 
@@ -577,7 +577,7 @@ All sound effects are made in FL Studio. Format: WAV, 44.1 kHz, 16-bit.
 | **Rat King** | Footsteps, jump, land, interact, knockback ("ow") |
 | **Rats** | Squeaks (recruited, Follow, Stay), footsteps, faint, poof, rejoin, cage rattle |
 | **Commands** | Wheel open, wheel close, hover and select, locked ability buzz, Bridge forming, Stack forming, Vehicle on and off, Giant Fist form and punch, Ratazord merge, stomp, shove |
-| **Interactables** | Pressure plate press and release, button press, timer ticking in the last 3 seconds, lever flip, door open and close, cage open, key pickup, terminal beep, wall break |
+| **Interactables** | Pressure plate press and release, button press, timer ticking in the last 3 seconds, lever flip, door open and close, cage open, key pickup, wall break |
 | **Hazards** | Spikes, electric zap, laser hum |
 | **Environment** | Lab ambience, hideout ambience, pipe travel |
 | **UI** | Button hover, button click, menu back, win |
@@ -586,8 +586,8 @@ All sound effects are made in FL Studio. Format: WAV, 44.1 kHz, 16-bit.
 
 | Voice | Details |
 |---|---|
-| **Description** | The Rat King's self-narration (tutorial instructions and notes on the surroundings) and the scientist's announcer lines |
-| **Type** | Voice, or text-only subtitles if there's no time to record |
+| **Description** | The Rat King's self-narration (tutorial instructions and comments on the surroundings) and the scientist's announcer lines |
+| **Type** | Voice, or text-only (dialogue box) if there's no time to record |
 | **Format** | WAV, 44.1 kHz, 16-bit |
-| **Comments** | Line list is TBD. Needs a subtitle box either way |
+| **Comments** | Line list is TBD. Needs the dialogue box either way, with a text blip sound |
 | **Concept Art** | N/A |
