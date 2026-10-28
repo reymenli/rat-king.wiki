@@ -1,4 +1,4 @@
-# Rat (---)
+# Rat King
 **A 3D puzzle-adventure game with squad-command mechanics by The Muckslinger Gang**
 
 ## Team Members
