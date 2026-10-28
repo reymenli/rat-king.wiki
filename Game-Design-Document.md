@@ -142,16 +142,14 @@ The scientist is not a fighter. There is no combat in the game.
 
 [image of dialogue box mockup here]
 
-All story lines appear in a Persona 3 Reload-inspired dialogue box. Layout:
-- A wide, dark-blue banner across the bottom of the screen. The game world stays visible behind it.
+All story lines appear in a Persona 3 Reload-inspired dialogue box, but it should not copy it exactly. Layout:
+- A wide banner across the bottom of the screen. The game world stays visible behind it. The banner's color and style are TBD (it does not have to be dark blue like Persona).
 - A large, stylized **headshot of the speaker** (the Rat King or the Scientist) sits at the bottom-left, overlapping the banner.
 - A small **name tag** sits on the top-left corner of the banner, next to the headshot.
 - The **line of text** is white and sits inside the banner.
 - A small arrow at the bottom-right of the banner shows there is more to read. The player presses a key to advance.
 
 The Rat King's lines are their internal narration. The Scientist's lines are heard through the lab (announcer). The headshot changes with the speaker and their expression.
-
-Optional extras, if there is time: a Log button to reread past lines, and Auto and Fast-forward buttons.
 ### Main Menu
 [image of main menu mockup here]
 
