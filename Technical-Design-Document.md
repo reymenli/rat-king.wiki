@@ -27,8 +27,6 @@ stateDiagram-v2
     WinScreen --> Hideout: Continue playing
 ```
 
-[image of whole-map layout showing how the areas connect here]
-
 # Scene List
 All gameplay areas are one big level. The scenes below are the areas of that map and can be loaded as separate Godot scenes inside the Level_Manager.
 
@@ -118,17 +116,153 @@ There are 100 rats on the map. How many are free versus caged, and how many are 
 
 
 # Game Objects / Component Diagrams
+
 ## Main Menu
-[image of Main Menu node tree here]
+```mermaid
+flowchart TD
+    UI["User_Interface (CanvasLayer)"] --> MM["Main_Menu (Control)"]
+    MM --> Title["Label (game title)"]
+    MM --> Play["Button: Play"]
+    MM --> Set["Button: Settings"]
+    MM --> Exit["Button: Exit"]
+    MM --> Music["AudioStreamPlayer (main theme)"]
+```
+
+## User_Interface
+```mermaid
+flowchart TD
+    LM["Level_Manager (Node)"] --> Area["Current area (Node3D)"]
+    LM --> UI["User_Interface (CanvasLayer)"]
+    LM --> Music["AudioStreamPlayer"]
+    UI --> MM["Main_Menu"]
+    UI --> SM["Settings_Menu"]
+    UI --> WM["Win_Menu"]
+    UI --> HUD["HUD"]
+    UI --> CW["Command_Wheel"]
+    UI --> DB["Dialogue_Box"]
+```
 
 ## Player
-[image of Player node tree here]
+```mermaid
+flowchart TD
+    P["Player (CharacterBody3D)"] --> Mesh["MeshInstance3D (Rat King)"]
+    P --> Anim["AnimationPlayer"]
+    P --> Col["CollisionShape3D"]
+    P --> Arm["SpringArm3D"]
+    Arm --> Cam["Camera3D (third or first person)"]
+    P --> Ray["RayCast3D (crosshair aim)"]
+    P --> Aud["AudioStreamPlayer3D"]
+```
 
 ## Rat and Rat_Manager
-[image of Rat state machine diagram here]
+The Rat_Manager tracks the bank. Up to 5 rats are out at a time. Each Rat follows this state machine:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle: placed in world
+    [*] --> Caged: placed in a cage
+    Caged --> Banked: cage opened with a key
+    Idle --> Follow: recruited, fewer than 5 out
+    Idle --> Banked: recruited, 5 already out
+    Banked --> Follow: a slot is free
+    Follow --> Stay: Stay command
+    Stay --> Follow: Follow command
+    Follow --> Bridge: Bridge command
+    Follow --> Stack: Stack command
+    Bridge --> Follow: Follow command
+    Stack --> Follow: Follow command
+    Banked --> Vehicle: Vehicle command, 20 or more rats
+    Banked --> Fist: Giant Fist command, 30 or more rats
+    Vehicle --> Banked: ability ends
+    Fist --> Banked: ability ends
+    Follow --> Fainted: hazard
+    Stay --> Fainted: hazard
+    Bridge --> Fainted: hazard
+    Stack --> Fainted: hazard
+    Fainted --> Follow: after about 10 seconds
+```
 
 ## Command_Wheel
-[image of Command_Wheel node tree here]
+```mermaid
+flowchart TD
+    CW["Command_Wheel (Control)"] --> BG["TextureRect (wheel background)"]
+    CW --> S1["Slot: Follow"]
+    CW --> S2["Slot: Stay"]
+    CW --> S3["Slot: Bridge"]
+    CW --> S4["Slot: Stack"]
+    CW --> S5["Slot: Vehicle (20)"]
+    CW --> S6["Slot: Giant Fist (30)"]
+    CW --> S7["Slot: Ratazord (100)"]
+    CW --> S8["Slot: ??? (locked)"]
+    S5 --> L["Each slot: TextureRect icon + Label (rats required)"]
+```
+
+## Map Connections
+```mermaid
+flowchart LR
+    T["Tutorial"] -->|"sewage pipe"| H(("Rat Hideout"))
+    H <-->|"left pipe"| L["Left Zone"]
+    H <-->|"right pipe"| R["Right Zone"]
+    H <-->|"final pipe, sealed until Left and Right are complete"| F["Final Zone"]
+    F -->|"cheese taken"| H
+```
+
+## Command Targeting
+What happens when the player uses the command wheel:
+
+```mermaid
+flowchart TD
+    A["Player opens the wheel (game pauses)"] --> B["Player picks an ability"]
+    B --> C{"Enough rats for this ability?"}
+    C -->|No| X["Greyed out, nothing happens"]
+    C -->|Yes| D{"Crosshair on a rat?"}
+    D -->|Yes| E["Apply to that one rat"]
+    D -->|No| F["Apply to all rats out"]
+    E --> G{"Big ability?"}
+    F --> G
+    G -->|Yes| H["Spawn extra rats from the bank, return them when it ends"]
+    G -->|No| I["Done"]
+```
+
+## Ability Unlocking
+```mermaid
+flowchart LR
+    Bank["Rat bank (xN)"] --> Free["Follow, Stay, Bridge, Stack: always available"]
+    Bank -->|"20 or more"| V["Vehicle"]
+    Bank -->|"30 or more"| Fi["Giant Fist"]
+    Bank -->|"99 recruited, at the scientist"| Z["Ratazord"]
+```
+
+## Trigger and Door Logic
+```mermaid
+flowchart LR
+    P["Pressure Plate (rats only, 1 to 5 rats)"] --> D
+    B["Button (player only, timed 5 to 15 seconds)"] --> D
+    Lv["Lever (player only, toggle)"] --> D
+    D{"Door: are all 1 to 3 connected inputs active?"}
+    D -->|Yes| O["Open"]
+    D -->|No| C["Closed"]
+```
+
+## Finale Sequence
+```mermaid
+sequenceDiagram
+    actor P as Player
+    participant S as Scientist
+    participant RM as Rat_Manager
+    participant FR as Final Rat
+    participant C as Cheese
+    participant H as Rat Hideout
+    P->>S: Walks up to the scientist (dialogue)
+    P->>RM: Picks Ratazord (needs 99 rats)
+    RM->>FR: Final rat runs to the player
+    FR->>RM: Joins, bank is now 100
+    RM->>RM: All rats merge into Ratazord (cutscene)
+    RM->>S: Knocks the scientist aside
+    P->>C: Touches the cheese, finale scene ends
+    C->>H: Cheese appears on the hideout table
+    P->>H: Touches the cheese on the table, win screen
+```
 
 # Game Object List
 
