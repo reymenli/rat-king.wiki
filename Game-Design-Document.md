@@ -147,7 +147,7 @@ All story lines appear in a Persona 3 Reload-inspired dialogue box, but it shoul
 - A large, stylized **headshot of the speaker** (the Rat King or the Scientist) sits at the bottom-left, overlapping the banner.
 - A small **name tag** sits on the top-left corner of the banner, next to the headshot.
 - The **line of text** is white and sits inside the banner.
-- A small arrow at the bottom-right of the banner shows there is more to read. The player presses a key to advance.
+- There is no advance arrow. The player presses a key to advance.
 
 The Rat King's lines are their internal narration. The Scientist's lines are heard through the lab (announcer). The headshot changes with the speaker and their expression.
 ### Main Menu
