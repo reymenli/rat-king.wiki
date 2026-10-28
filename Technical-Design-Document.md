@@ -237,7 +237,7 @@ The game will be released as a Windows Executable
 | TBD... | Details |
 |---|---|
 | **Description** | TBD... |
-| **Format** | <Blender Model file> |
+| **Format** | Blender Model file  |
 | **Animated Sequences** | TBD... |
 | **Comments** | TBD... |
 | **Concept Art** |  |
