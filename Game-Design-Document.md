@@ -4,6 +4,19 @@ Rat King is a 3D puzzle-adventure with squad-commands and action RTS game. You'r
 
 This game will play similar to Portal 2 with the levels and lab theme, Llamalandia with it's squad-command and animal collecting mechanics, and the hit game Cheesecape by Yuppixx that brought us the Rat concept.
 
+<img width="550" height="412" alt="image" src="https://github.com/user-attachments/assets/28b9e4e4-3090-4732-931d-64da04a4efca" />
+
+[Portal](https://store.steampowered.com/app/400/Portal/)
+
+<img width="856" height="563" alt="image" src="https://github.com/user-attachments/assets/717a39be-4041-4290-8ffc-f4dbfc3366b5" />
+
+[Llamalandia](https://store.steampowered.com/app/2470990/Llamalandia/)
+
+
+<img width="1395" height="873" alt="image" src="https://github.com/user-attachments/assets/5d362d9e-5a83-4f2e-b079-17a7d05aaeae" />
+
+[Cheescape](https://play.unity.com/en/games/fb477482-03fb-43ec-9aa2-a21ded7249bb/webgl-builds)
+
 [image of Rat King character concept art here]
 
 **Setting:** "Sterile Testing Environments unbeknownst to the rats." They are literally lab rats in a lab. They are being tested on without knowing it, which leads to the "disappearance" of rats.
