@@ -1,5 +1,4 @@
 # Tasks
-Owners are assigned by the team. **A** = player, camera, command wheel. **B** = rat AI, follow and abilities. **C** = HUD, menus, audio, triggers (plates, buttons, levers, doors, wiring). Everyone also builds one area: A builds Tutorial and Hideout, B builds the Left Zone, C builds the Right Zone, and the Final Zone is built together.
 
 | Week | Team Tasks | Programming Tasks | Art Tasks | Testing Tasks |
 |---|---|---|---|---|
