@@ -580,7 +580,7 @@ All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot)
 | **Format** | Blender Model file (rigged) |
 | **Animated Sequences** | Idle, run, sit (Stay), recruited cheer, Bridge pose, Stack pose, Vehicle carry pose, Fist form and punch, faint, poof (disappear), rejoin (appear), Ratazord merge |
 | **Comments** | There are up to 100 rats in the map, so keep the model very low-poly. Several color variants make the crowd look varied. Needs to work with `MultiMeshInstance3D` for the Ratazord finale |
-| **Concept Art** | <img width="480" height="270" alt="image" src="https://github.com/user-attachments/assets/a008ad7a-f3dc-44b5-aee8-8050268f5d97" /> |
+| **Concept Art** | <img width="283" height="217" alt="image" src="https://github.com/user-attachments/assets/921e460f-9ee5-4102-bd94-522b120fa8ea" /> |
 
 | Scientist | Details |
 |---|---|
