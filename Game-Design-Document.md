@@ -132,10 +132,12 @@ The scientist is not a fighter. There is no combat in the game.
 - **Dialogue box** (see below).
 
 Minimalistic HUD Design
+White space is the game
 
 <img width="720" height="520" alt="HUD" src="https://github.com/user-attachments/assets/63d6a174-223b-42b8-98e3-d7eb7ddfdd43" />
 
 HUD with crowd-control command wheel
+White space is the game
 
 <img width="720" height="520" alt="HUD (1)" src="https://github.com/user-attachments/assets/8aab2824-2ca4-4fef-bb8a-d72315c2b7a7" />
 
@@ -158,29 +160,36 @@ The Rat King's lines are translated to English and can be both internal narratio
 
 <img width="720" height="500" alt="HUD (2)" src="https://github.com/user-attachments/assets/0c10b23c-7577-4ba6-8501-5f46e655f649" />
 
-"Not the actual Rat King design, only used for reference"
+"Not the actual Rat King design, only used for reference. White space is the game"
 
 
 ### Main Menu
-[image of main menu mockup here]
 
+<img width="720" height="500" alt="HUD (3)" src="https://github.com/user-attachments/assets/5b272992-627f-4718-9cd8-99ea8e408947" />
+
+Image of main menu mockup
 Play, Settings, and Exit buttons.
+
 ### Settings
-[image of settings menu mockup here]
+
+<img width="720" height="500" alt="HUD (4)" src="https://github.com/user-attachments/assets/6a8ad3a1-de95-4e58-8916-5cc5493f905e" />
+
+Image of settings menu mockup
 
 Volume and a list of the game controls. Back button to return to the Main Menu.
+
 ### Win Screen
-[image of win screen mockup here]
+
+<img width="720" height="500" alt="HUD (5)" src="https://github.com/user-attachments/assets/ef62e7b6-1ed9-44fa-81c8-82ef65d0215f" />
+
+Image of win screen mockup here. White space is the game
 
 Shown when the player touches the cheese on the hideout table. The player can then continue playing.
 
 ## Characters and Story
 ### Story
-[image of Rat King character sheet here]
 
 **The Rat King** (the player) is a mutant rat with a developed brain who narrates their own thoughts. This internal narration gives the tutorial instructions and comments on the surroundings. It is shown in the dialogue box with the Rat King's headshot and name.
-
-[image of Scientist concept art here]
 
 **The Scientist** runs the experiment. They act as the lab announcer, speaking about the experiment on the rat. Their lines are shown in the dialogue box with the Scientist's headshot and name. They are only glimpsed before the end, for example through a window or on a monitor, and guard the cheese in the finale.
 
