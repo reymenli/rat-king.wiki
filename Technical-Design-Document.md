@@ -571,8 +571,8 @@ All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot)
 | **Description** | The player. A mutant rat that walks upright on two feet, wearing a suit and sunglasses |
 | **Format** | Blender Model file (rigged) |
 | **Animated Sequences** | Idle, walk, run, jump, land, press button / pull lever, open cage, knockback ("ow") from a hazard, command gesture, victory pose |
-| **Comments** | Needs a first-person arms/hands view or a hidden head for the first-person camera |
-| **Concept Art** | [image of Rat King concept art here] |
+| **Comments** | Needs a first-person arms/hands view or a hidden head for the first-person camera. He will look like Tim Cheese AI brainrot except he will have a crown. |
+| **Concept Art** | <img width="233" height="304" alt="image" src="https://github.com/user-attachments/assets/a83c2ba2-340b-4fd5-aa18-13b7825d4995" /> |
 
 | Rat | Details |
 |---|---|
@@ -580,7 +580,7 @@ All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot)
 | **Format** | Blender Model file (rigged) |
 | **Animated Sequences** | Idle, run, sit (Stay), recruited cheer, Bridge pose, Stack pose, Vehicle carry pose, Fist form and punch, faint, poof (disappear), rejoin (appear), Ratazord merge |
 | **Comments** | There are up to 100 rats in the map, so keep the model very low-poly. Several color variants make the crowd look varied. Needs to work with `MultiMeshInstance3D` for the Ratazord finale |
-| **Concept Art** | [image of Rat concept art and color variants here] |
+| **Concept Art** | <img width="480" height="270" alt="image" src="https://github.com/user-attachments/assets/a008ad7a-f3dc-44b5-aee8-8050268f5d97" /> |
 
 | Scientist | Details |
 |---|---|
@@ -610,7 +610,7 @@ All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot)
 | **Breakable Wall** | Visibly cracked wall that Giant Fist breaks | Blender Model file, plus broken version or debris | Break apart | [image of breakable wall here] |
 | **Cage** | Metal cage holding a group of rats | Blender Model file | Idle shake, open, door swings | [image of cage here] |
 | **Key** | The one type of key | Blender Model file | Idle spin, pickup | [image of key here] |
-| **Cheese** | The goal. Used in the Final Zone and on the Rat Hideout table | Blender Model file | Idle glow and spin | [image of cheese here] |
+| **Cheese** | The goal. Used in the Final Zone and on the Rat Hideout table | Blender Model file | Idle glow and spin |<img width="288" height="260" alt="image" src="https://github.com/user-attachments/assets/eae500ac-a037-4c5a-905b-cd004bbf23e5" />|
 | **Rat Car (Vehicle)** | The rats carrying the player. Reuses the Rat model | Uses Rat animations | Carry loop | [image of Vehicle here] |
 
 ### Hazards
