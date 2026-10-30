@@ -58,15 +58,15 @@ Commands are chosen from a **radial command wheel**. The game **pauses** while t
 | **Ratazord** | 100 | Unlocked at the finale. The rats combine into a giant mech-type rat (see Story) |
 | **TBD** | - | Locked "???" slot on the wheel |
 
-<img width="337" height="368" alt="image" src="https://github.com/user-attachments/assets/e581fb6d-26c5-4b78-b477-6bd3afb2c086" />
+<img width="329" height="366" alt="image" src="https://github.com/user-attachments/assets/f96df030-5ea7-44ac-a502-49db30908f16" />
 
 Image of Rat "Stay" command on a pressure plate
 
-<img width="1000" height="504" alt="image" src="https://github.com/user-attachments/assets/8d3486ec-171b-49d1-9422-ccf4e051c9b5" />
+<img width="999" height="502" alt="image" src="https://github.com/user-attachments/assets/c1b997d2-b812-458f-978c-82868f76b7d5" />
 
 Image of Rat "Bridge" command across spikes / hazards
 
-<img width="295" height="503" alt="image" src="https://github.com/user-attachments/assets/7957ce75-00ee-4ce7-a1bc-e2b77afe5eda" />
+<img width="294" height="504" alt="image" src="https://github.com/user-attachments/assets/a186b006-9cfc-4590-bece-86d051da5ad0" />
 
 Image of Rat "Stack" command to reach a high button
 
@@ -131,15 +131,16 @@ The scientist is not a fighter. There is no combat in the game.
 - Command wheel (opened with a held key, pauses the game).
 - **Dialogue box** (see below).
 
-Minimalistic HUD Design
-White space is the game
 
 <img width="720" height="520" alt="HUD" src="https://github.com/user-attachments/assets/63d6a174-223b-42b8-98e3-d7eb7ddfdd43" />
 
-HUD with crowd-control command wheel
+Minimalistic HUD Design
 White space is the game
 
 <img width="720" height="520" alt="HUD (1)" src="https://github.com/user-attachments/assets/8aab2824-2ca4-4fef-bb8a-d72315c2b7a7" />
+
+HUD with crowd-control command wheel
+White space is the game
 
 
 #### Dialogue Box
