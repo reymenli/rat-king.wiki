@@ -158,6 +158,8 @@ The Rat King's lines are translated to English and can be both internal narratio
 
 <img width="720" height="500" alt="HUD (2)" src="https://github.com/user-attachments/assets/0c10b23c-7577-4ba6-8501-5f46e655f649" />
 
+"Not the actual Rat King design, only used for reference"
+
 
 ### Main Menu
 [image of main menu mockup here]
