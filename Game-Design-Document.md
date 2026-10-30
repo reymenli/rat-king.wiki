@@ -17,7 +17,6 @@ This game will play similar to Portal 2 with the levels and lab theme, Llamaland
 
 [Cheescape](https://play.unity.com/en/games/fb477482-03fb-43ec-9aa2-a21ded7249bb/webgl-builds)
 
-[image of Rat King character concept art here]
 
 **Setting:** "Sterile Testing Environments unbeknownst to the rats." They are literally lab rats in a lab. They are being tested on without knowing it, which leads to the "disappearance" of rats.
 
@@ -44,7 +43,9 @@ The Rat King is a mutant rat that walks upright on two feet.
 [image of first-person view here]
 
 ### Commands
-[image of command wheel with all abilities here]
+<img width="945" height="654" alt="image" src="https://github.com/user-attachments/assets/0357a95d-e507-4b64-97b0-b7da805d4a87" />
+
+[image of command wheel with all abilities - Will look cleaner in actual build]
 
 Commands are chosen from a **radial command wheel**. The game **pauses** while the wheel is open. All abilities are visible on the wheel, and any ability the player does not have enough rats for is greyed out.
 
@@ -63,17 +64,17 @@ Commands are chosen from a **radial command wheel**. The game **pauses** while t
 | **Ratazord** | 100 | Unlocked at the finale. The rats combine into a giant mech-type rat (see Story) |
 | **TBD** | - | Locked "???" slot on the wheel |
 
-[image of Stay on a pressure plate example here]
+<img width="337" height="368" alt="image" src="https://github.com/user-attachments/assets/e581fb6d-26c5-4b78-b477-6bd3afb2c086" />
 
-[image of Bridge across spikes example here]
+[image of Stay on a pressure plate example]
 
-[image of Stack to reach a high button example here]
+<img width="1000" height="504" alt="image" src="https://github.com/user-attachments/assets/8d3486ec-171b-49d1-9422-ccf4e051c9b5" />
 
-[image of Vehicle (Rat Car) hoverboard here]
+[image of Bridge across spikes example]
 
-[image of Giant Fist breaking a wall here]
+<img width="295" height="503" alt="image" src="https://github.com/user-attachments/assets/7957ce75-00ee-4ce7-a1bc-e2b77afe5eda" />
 
-[image of Ratazord here]
+[image of Stack to reach a high button example]
 
 The Bridge and Stack abilities are always free. Vehicle, Giant Fist and Ratazord are gated by the number of rats recruited.
 
@@ -94,8 +95,6 @@ After the final zone, the player returns to the hideout with the cheese.
 
 **Interactables**
 
-[image of all interactables (plate, button, lever, door, breakable wall, cage, key) here]
-
 | Object | Used with | Behavior |
 |---|---|---|
 | **Pressure Plate** | Stay | Needs a set number of rats (1 to 5) standing on it, like an iron pressure plate in Minecraft. The requirement is shown on the plate. **Rats only. The player cannot activate it** |
@@ -108,8 +107,6 @@ After the final zone, the player returns to the hideout with the cheese.
 | **Cheese** | None | Goal item |
 
 **Wiring:** Every trigger is connected to its door by visible color-matched lights and a short cable. The door flashes when its trigger activates. While a button's timer runs, the wiring light drains.
-
-[image of wiring from a trigger to a door here]
 
 **Recruiting rats:** Idle rats in the world join when the player aims at them and uses Follow. Rats locked in cages join when the cage is opened with a key. There are **100 rats** placed across the map, many of them grouped in cages.
 
@@ -133,10 +130,6 @@ The player needs to have recruited **99 rats** (every rat except the last one, w
 **Hazards:** Spikes, electrified floor, and lasers. A rat that touches a hazard **faints and poofs away**. About **10 seconds** later it rejoins the Rat King. The HUD rat count does not drop during this. Floor hazards (spikes, electrified floor) are crossed safely with the Vehicle. Lasers are not.
 
 The Rat King cannot faint. If the King touches a hazard, they get a knockback and an "ow" animation. There is no reset or game-over.
-
-[image of hazards (spikes, electrified floor, laser) here]
-
-[image of rat fainting and poofing here]
 
 The scientist is not a fighter. There is no combat in the game.
 
