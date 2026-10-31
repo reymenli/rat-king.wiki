@@ -588,7 +588,6 @@ All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot)
 | **Format** | Blender Model file (rigged) |
 | **Animated Sequences** | Idle, talking gesture, surprised reaction, knocked aside by Ratazord |
 | **Comments** | Does not move around or fight |
-| **Concept Art** | [image of Scientist concept art here] |
 
 | Ratazord | Details |
 |---|---|
@@ -596,7 +595,6 @@ All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot)
 | **Format** | Blender Model file (rigged) plus the merging crowd of Rat models |
 | **Animated Sequences** | Rats run together, merge into the mech, roar or pose, shove the scientist aside |
 | **Comments** | Finale cutscene only. Not playable |
-| **Concept Art** | [image of Ratazord concept art here] |
 
 ### Interactables and Pickups
 
