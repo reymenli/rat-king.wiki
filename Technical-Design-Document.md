@@ -615,49 +615,49 @@ All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot)
 
 ### Hazards
 
-| Asset | Description | Format | Animated Sequences | Concept Art |
-|---|---|---|---|---|
-| **Spikes** | Floor spike pit. Floor hazard | Blender Model file | Idle, optional pop-up | [image of spikes here] |
-| **Electrified Floor** | Floor panels with sparks. Floor hazard | Blender Model file, plus emissive texture | Spark loop | [image of electrified floor here] |
-| **Laser** | Emitter and beam. Not stopped by the Vehicle | Blender Model file, plus beam material | Beam hum, on/off | [image of laser here] |
+| Asset | Description | Format | Animated Sequences |
+|---|---|---|---|
+| **Spikes** | Floor spike pit. Floor hazard | Blender Model file | Idle, optional pop-up |
+| **Electrified Floor** | Floor panels with sparks. Floor hazard | Blender Model file, plus emissive texture | Spark loop |
+| **Laser** | Emitter and beam. Not stopped by the Vehicle | Blender Model file, plus beam material | Beam hum, on/off | 
 
 ### Environment
 
-| Asset | Description | Format | Comments | Concept Art |
-|---|---|---|---|---|
-| **Lab tile kit** | White tiles for floors, walls, ceilings, corners, doorways, windows | Blender Model files | Used with GridMap | [image of lab tile kit here] |
-| **Lab props** | Tables, shelves, test chambers, cameras, monitors, vents, lights | Blender Model files | Fills the zones | [image of lab props here] |
-| **Sewage pipe** | The pipe at the end of the Tutorial and the pipes in the hub that lead to each zone | Blender Model files | The final pipe has a sealed version | [image of sewage pipes here] |
-| **Rat Hideout set** | The hub: nest decor, junk furniture, the cheese trophy table | Blender Model files | Different look from the clean lab | [image of Rat Hideout here] |
-| **Zone themes** | Props that make the Left, Right, and Final Zones feel different | Blender Model files | TBD per zone | [image of each zone's look here] |
-| **Textures** | Tile, metal, concrete, pipe, and cage textures | PNG from Aseprite | Keep a shared palette | [image of palette and textures here] |
+| Asset | Description | Format | Comments |
+|---|---|---|---|
+| **Lab tile kit** | White tiles for floors, walls, ceilings, corners, doorways, windows | Blender Model files | Used with GridMap | 
+| **Lab props** | Tables, shelves, test chambers, cameras, monitors, vents, lights | Blender Model files | Fills the zones |
+| **Sewage pipe** | The pipe at the end of the Tutorial and the pipes in the hub that lead to each zone | Blender Model files | The final pipe has a sealed version |
+| **Rat Hideout set** | The hub: nest decor, junk furniture, the cheese trophy table | Blender Model files | Different look from the clean lab |
+| **Zone themes** | Props that make the Left, Right, and Final Zones feel different | Blender Model files | TBD per zone |
+| **Textures** | Tile, metal, concrete, pipe, and cage textures | PNG from Aseprite | Keep a shared palette |
 
 ### UI / HUD
 
-| Asset | Description | Format | Concept Art |
-|---|---|---|---|
-| **Rat sticker** | Photo-realistic rat image with the xN multiplier | PNG | [image of rat sticker here] |
-| **Key icon** | Key counter icon | PNG | [image of key icon here] |
-| **Crosshair** | Center crosshair, plus a highlighted state when aimed at a rat | PNG | [image of crosshair here] |
-| **Command wheel** | Wheel background, 8 ability icons (Follow, Stay, Bridge, Stack, Vehicle, Giant Fist, Ratazord, "???"), greyed-out and selected states, required rat count labels | PNG | [image of command wheel art here] |
-| **Interact prompt** | "Press E" prompt for buttons, levers, cages | PNG | [image of interact prompt here] |
+| Asset | Description | Format |
+|---|---|---|
+| **Rat sticker** | Photo-realistic rat image with the xN multiplier | PNG |
+| **Key icon** | Key counter icon | PNG |
+| **Crosshair** | Center crosshair, plus a highlighted state when aimed at a rat | PNG | 
+| **Command wheel** | Wheel background, 8 ability icons (Follow, Stay, Bridge, Stack, Vehicle, Giant Fist, Ratazord, "???"), greyed-out and selected states, required rat count labels | PNG |
+| **Interact prompt** | "Press E" prompt for buttons, levers, cages | PNG |
 | **Main Menu** | Background, game logo, Play, Settings, Exit buttons | PNG | [image of main menu here] |
-| **Settings Menu** | Background, volume sliders, controls list, Back button | PNG | [image of settings menu here] |
-| **Win Screen** | Win message and Continue button | PNG | [image of win screen here] |
-| **Dialogue box** | Banner inspired by Persona 3 Reload (banner color and style TBD), and name tag | PNG (9-slice) | [image of dialogue box here] |
-| **Speaker headshots** | Large stylized bust-style headshots for the Rat King and the Scientist with an outline and a flat color backing, like Persona. Variants for expressions (neutral, surprised, smug) | PNG | [image of Rat King and Scientist headshots here] |
+| **Settings Menu** | Background, volume sliders, controls list, Back button | PNG |
+| **Win Screen** | Win message and Continue button | PNG |
+| **Dialogue box** | Banner inspired by Persona 3 Reload (banner color and style TBD), and name tag | PNG (9-slice) | 
+| **Speaker headshots** | Large stylized bust-style headshots for the Rat King and the Scientist with an outline and a flat color backing, like Persona. Variants for expressions (neutral, surprised, smug) | PNG | 
 
 ### Visual Effects
 
-| Effect | Description | Format | Concept Art |
+| Effect | Description | Format |
 |---|---|---|---|
-| **Poof** | Cloud when a rat faints and when it rejoins | Godot particles | [image of poof effect here] |
-| **Sparks** | Electrified floor sparks | Godot particles | [image of sparks here] |
+| **Poof** | Cloud when a rat faints and when it rejoins | Godot particles |
+| **Sparks** | Electrified floor sparks | Godot particles |
 | **Laser beam** | Laser glow | Godot material | [image of laser beam here] |
-| **Wall break** | Debris when the Giant Fist breaks a wall | Godot particles | [image of wall break effect here] |
-| **Wire glow** | Light on, light draining, and trigger flash on doors | Emissive material | [image of wire glow here] |
-| **Ratazord merge** | Glow as the rats combine | Godot particles | [image of merge effect here] |
-| **Command wheel pause** | Dim or blur overlay when the wheel is open | Godot shader | [image of wheel pause overlay here] |
+| **Wall break** | Debris when the Giant Fist breaks a wall | Godot particles |
+| **Wire glow** | Light on, light draining, and trigger flash on doors | Emissive material |
+| **Ratazord merge** | Glow as the rats combine | Godot particles |
+| **Command wheel pause** | Dim or blur overlay when the wheel is open | Godot shader |
 
 ## Audio Assets
 
@@ -669,7 +669,6 @@ All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot)
 | **Type** | Music |
 | **Format** | MP3, 44.1 kHz, 24-bit, 128kbps |
 | **Comments** | TBD... |
-| **Concept Art** |  |
 
 | Level Theme | Details |
 |---|---|
@@ -677,7 +676,6 @@ All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot)
 | **Type** | music |
 | **Format** | MP3, 44.1 kHz, 24-bit, 128kbps |
 | **Comments** | TBD... |
-| **Concept Art** | TBD... |
 
 | Rat Hideout Theme | Details |
 |---|---|
@@ -685,7 +683,6 @@ All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot)
 | **Type** | Music |
 | **Format** | MP3, 44.1 kHz, 24-bit, 128kbps |
 | **Comments** | Loops |
-| **Concept Art** | N/A |
 
 | Finale Theme | Details |
 |---|---|
@@ -693,7 +690,6 @@ All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot)
 | **Type** | Music |
 | **Format** | MP3, 44.1 kHz, 24-bit, 128kbps |
 | **Comments** | Plays in the Final Zone finale only |
-| **Concept Art** | N/A |
 
 | Win Jingle | Details |
 |---|---|
@@ -701,7 +697,6 @@ All 3D models are low-poly and made in Blender (exported as glTF/.glb for Godot)
 | **Type** | Music |
 | **Format** | MP3, 44.1 kHz, 24-bit, 128kbps |
 | **Comments** | Plays once with the win screen |
-| **Concept Art** | N/A |
 
 ### Sound Effects
 All sound effects are made in FL Studio. Format: WAV, 44.1 kHz, 16-bit.
@@ -724,4 +719,3 @@ All sound effects are made in FL Studio. Format: WAV, 44.1 kHz, 16-bit.
 | **Type** | Voice, or text-only (dialogue box) if there's no time to record |
 | **Format** | WAV, 44.1 kHz, 16-bit |
 | **Comments** | Line list is TBD. Needs the dialogue box either way, with a text blip sound |
-| **Concept Art** | N/A |
